@@ -1,0 +1,44 @@
+"use client";
+import React from "react";
+
+const Modal = ({ open, onClose }) => {
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex justify-center items-center px-4">
+      <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-8 relative">
+
+        <button
+          onClick={onClose}
+          className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 text-xl"
+        >
+          ✕
+        </button>
+
+        <h2 className="text-2xl font-semibold text-center">Welcome</h2>
+        <p className="text-gray-600 text-center mt-1 mb-6">
+          Log in or create an account
+        </p>
+
+        <form className="space-y-4">
+          <input
+            type="email"
+            className="w-full border rounded-lg p-3"
+            placeholder="Email"
+          />
+          <input
+            type="password"
+            className="w-full border rounded-lg p-3"
+            placeholder="Password"
+          />
+          <button className="w-full bg-purple-600 text-white py-3 rounded-lg">
+            Continue
+          </button>
+        </form>
+
+      </div>
+    </div>
+  );
+};
+
+export default Modal;
